@@ -5,7 +5,7 @@ Description = ""
 FeaturedImage = ""
 +++
 
-Welkom bij LAB Wijnhof – waar creativiteit zichtbaar en voelbaar wordt. Hier vind je een overzicht van aankomende activiteiten, tentoonstellingen, workshops en samenwerkingen. LAB Wijnhof is een plek in beweging, waar makers hun werk delen en bezoekers worden uitgenodigd om mee te doen, te ontdekken of gewoon te komen kijken. Bekijk hier onder de publieke agenda, en die van de <a href="/kantine">Kantine</a>.
+Welkom bij LAB Wijnhof – waar creativiteit zichtbaar en voelbaar wordt. Hier vind je een overzicht van aankomende activiteiten, tentoonstellingen, workshops en samenwerkingen. LAB Wijnhof is een plek in beweging, waar makers hun werk delen en bezoekers worden uitgenodigd om mee te doen, te ontdekken of gewoon te komen kijken. Bekijk hier onder de publieke agenda, en die van de <a href="/verhuur/kantine/">Kantine</a>.
 
 <iframe class="w-100 bw0 pv3 br3 bg-white" id="googlecalendar" src="https://calendar.google.com/calendar/embed?&wkst=2&ctz=Europe%2FAmsterdam&showPrint=0&showTitle=0&showTz=0&mode=AGENDA&hl=nl&src=YnJvZWRwbGFhdHN3aWpuaG9mc3RyYWF0QGdtYWlsLmNvbQ&src=NTU5NDViZDU4YmIyYzI5YmQ3NGVmMTQ2OGY0NDVkZDM3YmYzZGNhZDIwMGQxY2Y3OGE4NDc1MjUxY2ZhOGFmNEBncm91cC5jYWxlbmRhci5nb29nbGUuY29t&color=%23039BE5&color=%23F4511E"></iframe>	
 

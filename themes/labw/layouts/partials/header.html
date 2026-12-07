@@ -27,7 +27,8 @@
 
     <link rel="stylesheet" href="{{ "css/labw.css" | relURL }}?v={{ readFile "static/css/labw.css" | md5 | truncate 8 "" }}" />
 
-    <link rel="shortcut icon" href="{{ "img/favicon.ico" | relURL }}" type="image/x-icon" />
+    <link rel="icon" href="{{ "img/favicon.ico" | relURL }}" sizes="48x48" />
+    <link rel="icon" href="{{ "img/favicon.svg" | relURL }}" sizes="any" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="{{ "img/apple-touch-icon.png" | relURL }}" />
   </head>
 

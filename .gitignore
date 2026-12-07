@@ -1,0 +1,11 @@
+.DS_Store
+.hugo_build.lock
+.wrangler/
+
+# Built by GitHub Actions on every push
+/public/
+/resources/
+
+# Internal tools, not for the public repo or site
+/tools/
+/static/tools/
