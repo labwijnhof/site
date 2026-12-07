@@ -1,0 +1,18 @@
+{{/* Alternating text + image rows. Pass a slice of {title, text, image}; an empty image shows a pipe-filled placeholder. */}}
+{{ $sets := slice "logo-green,lime" "purple,lime" "red,lime" "blue,lime" }}
+<div class="labw-media-blocks">
+  {{ range $i, $b := . }}
+  <div class="labw-media-block labw-reveal{{ if modBool $i 2 }}{{ else }} is-flipped{{ end }}">
+    <figure class="labw-media-block__image">
+      {{ with $b.image }}<img src="{{ . }}" alt="" loading="lazy">{{ else }}
+        <div data-labw-shapes data-colors="{{ index $sets (mod $i (len $sets)) }}" data-width="56" data-dots="2"></div>
+        <figcaption class="labw-media-block__placeholder">Beeld volgt</figcaption>
+      {{ end }}
+    </figure>
+    <div class="labw-media-block__text labw-prose">
+      <h2>{{ $b.title }}</h2>
+      <p>{{ $b.text }}</p>
+    </div>
+  </div>
+  {{ end }}
+</div>

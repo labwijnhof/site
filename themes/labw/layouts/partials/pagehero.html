@@ -1,0 +1,21 @@
+{{/* Page hero: coloured band with shapes and a big centred title. Pass a dict: page, title, feature (bool). */}}
+{{ $p := .page }}
+{{ $key := $p.Section }}
+{{ if and (eq $key "") $p.File }}{{ $key = $p.File.ContentBaseName }}{{ end }}
+{{ $grounds := dict "lokalen" "purple" "verhuur" "red" "nieuws" "blue" "agenda" "teal" "plattegrond" "lime" "contact" "logo-green" "over" "logo-green" }}
+{{ $ground := $p.Params.color | default (index $grounds $key) | default "logo-green" }}
+{{ $palettes := dict
+  "teal"   "logo-green,lime,purple,red"
+  "logo-green" "lime,blue,purple,red"
+  "purple" "lime,logo-green,red,blue"
+  "red"    "lime,blue,purple,teal"
+  "blue"   "lime,teal,red,purple"
+  "green"  "blue,purple,lime,red"
+  "lime"   "teal,purple,blue,red"
+  "mint"   "teal,purple,lime,blue" }}
+<header class="labw-pagehero labw-pagehero--center labw-pagehero--{{ $ground }}{{ if .feature }} labw-pagehero--feature{{ end }}{{ if gt (len .title) 18 }} labw-pagehero--long{{ end }}">
+  <div data-labw-shapes data-colors="{{ index $palettes $ground }}" data-seed="{{ add (len .title) 5 }}" data-dots="3" data-width="72" data-avoid=".12,.3,.88,.92"></div>
+  <div class="labw-pagehero__body">
+    <h1 class="labw-pagehero__title">{{ .title }}</h1>
+  </div>
+</header>

@@ -2,20 +2,38 @@
 
 {{ partial "nav.html" . }}
 
-<br class="cf">
+{{ $feature := and .Params.FeaturedImage (ne .Params.FeaturedImage "../img/") }}
+{{ partial "pagehero.html" (dict "page" . "title" .Title "feature" $feature) }}
 
-<!--Content-->
-<section class="w-100 mw8-ns center cf" id="content">
-	<article class="center lh-copy ph2 f6 f5-m f4-ns">
+<main id="main">
+  {{ with .Params.FeaturedImage }}{{ if ne . "../img/" }}
+  <div class="labw-feature labw-reveal"><img src="{{ . }}" alt=""></div>
+  {{ end }}{{ end }}
 
-		<h1 class="lh-copy ph4 tc" id="title">{{ .Title }}</h1>
-
-    	<img src="{{ .Params.FeaturedImage }}" class="w-100" />
-
-	    {{ .Content }}
-	</article>
-    
-</section>
+  <section class="labw-section" {{ with .Params.FeaturedImage }}style="padding-top: 0"{{ end }}>
+    <div class="labw-wrap">
+      <article class="labw-prose {{ if or (eq .Section "lokalen") (in (slice "verhuur" "plattegrond" "agenda") .File.ContentBaseName) (eq .Section "verhuur") }}labw-prose--wide{{ end }}">
+        {{ if eq .Section "nieuws" }}<p class="labw-kicker" style="color: var(--ink-muted)">{{ time.Format "2 January 2006" .Date }}</p>{{ end }}
+        {{ .Content }}
+      </article>
+      {{ with .Params.Images }}
+      <div class="labw-mosaic labw-gallery" style="margin-top: var(--space-5)">
+        {{ range $i, $img := . }}<figure class="labw-reveal{{ if eq (mod $i 3) 0 }} is-wide{{ end }}"><img src="{{ $img }}" alt="" loading="lazy"></figure>{{ end }}
+      </div>
+      {{ end }}
+      {{ if eq .Section "verhuur" }}
+      <div class="labw-prose labw-prose--wide" style="margin-top: var(--space-5)">
+        <a class="labw-btn labw-btn--red" href="{{ "verhuur" | relURL }}">Alle zalen</a>
+      </div>
+      {{ end }}
+      {{ if eq .Section "lokalen" }}
+      <div class="labw-prose labw-prose--wide" style="margin-top: var(--space-5)">
+        <a class="labw-btn labw-btn--purple" href="mailto:info@labwijnhof.nl?subject={{ .Title }}">Interesse? Mail ons</a>
+        <a class="labw-btn labw-btn--outline" href="{{ "lokalen" | relURL }}">Alle lokalen</a>
+      </div>
+      {{ end }}
+    </div>
+  </section>
+</main>
 
 {{ partial "footer.html" . }}
-

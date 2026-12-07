@@ -1,34 +1,32 @@
-<footer id="footer" class="w-100 center cf mt5 mt2" style="background-color: #CCE4B7;">
-    <section class="w-100 w-25-l w-50-m pa4 fl">
-        <h4 class="fw7 ttu">Adres</h4>
-        <span class="lh-copy db">{{ .Site.Params.AddressLine1 }}</span>
-        <span class="lh-copy db">{{ .Site.Params.AddressLine2 }}</span>
-        <span class="lh-copy db"><a href="{{ $.Site.Params.GoogleMaps }}" target="_blank" class="link dim">Google Maps ↬</a></span>
-    </section>
+{{ $logo := readFile "static/img/logo_labw_black_playful.svg" | replaceRE `<\?xml[^>]*\?>` "" | replaceRE `<!--[^>]*-->` "" }}
+<footer class="labw-footer" id="footer">
+  <div class="labw-wrap labw-wrap--wide">
+    <div class="labw-footer__grid">
+      <a class="labw-footer__brand" href="{{ "/" | relURL }}" aria-label="LAB Wijnhof — terug naar home">
+        <div data-labw-shapes data-colors="logo-green,lime,purple,red,teal" data-dots="0" data-pipes="2" data-width="48" data-cluster=".5,.5,.5"></div>
+        <span class="labw-footer__logo" aria-hidden="true">{{ $logo | safeHTML }}</span>
+      </a>
 
-    <section class="w-100 w-25-l w-50-m pa4 fl">
-        <h4 class="fw7 ttu ">Info </h4> 
-        <span class="lh-copy db">Eerlijk gemaakt met AI, door <a href="https://ikbenke.es" class="dim link ">Ikbenkees</a>.</span>
-
-        <span class="lh-copy db">Op basis <a href="https://gohugo.io" class="dim link ">Hugo</a> &amp; <a href="//tachyons.io" class="dim link"> Tachyons</a><br>Met dank aan <a href="https://https://cloudflare.com" class="dim link ">Cloudflare</a>. </span>  
-    </section>
-
-    <section class="w-100 w-25-l w-50-m pa4 fl">
-    	<h4 class="fw7 ttu ">Contact</h4>
-        <span class="lh-copy db">Email: <a class="link dim " href="mailto: /{{ $.Site.Params.Email }}">info@labwijnhof.nl</a></span>
-        <span class="lh-copy db">Instagram: <a class="link dim " href="http://instagram.com/{{ $.Site.Params.Instagram }}" target="_blank">@LABWijnhof</a></span>
-    </section>
-
-    <section class="w-100 w-25-l w-50-m pa4 fl">
-    	<h4 class="fw7 ttu ">In samenwerking met:</h4>
-
-        <a href="https://zutphen.nl/" target="_blank"><img class="h4 mv2 cf" src="{{ .Site.BaseURL }}img/logo_zutphen.png" /><br/></a>
-        <a href="https://destadmaker.nl/" target="_blank"><img class="w5 mv2 cf" src="{{ .Site.BaseURL }}img/logo_stadmaker.png" /></a>
-	</section>
+      <div class="labw-footer__cols">
+        <p class="labw-footer__tagline">Lichtelijk <span>Afwijkende</span> Broedplaats</p>
+        <section>
+          <h4>Adres</h4>
+          <p>{{ .Site.Params.AddressLine1 }}<br>{{ .Site.Params.AddressLine2 }}<br><a href="{{ .Site.Params.GoogleMaps }}" target="_blank" rel="noopener">Google Maps ↬</a></p>
+        </section>
+        <section>
+          <h4>Contact</h4>
+          <p><a href="mailto:info@labwijnhof.nl">info@labwijnhof.nl</a><br><a href="https://instagram.com/{{ .Site.Params.Instagram }}" target="_blank" rel="noopener">@{{ .Site.Params.Instagram }}</a><br><a href="https://www.facebook.com/p/LAB-Wijnhof-61583609594991/" target="_blank" rel="noopener">Facebook ↬</a></p>
+        </section>
+        <section>
+          <h4>Info</h4>
+          <p>Eerlijk gemaakt met AI, door <a href="https://ikbenke.es">Ikbenkees</a>.<br>Op basis van <a href="https://gohugo.io">Hugo</a>, met dank aan <a href="https://cloudflare.com">Cloudflare</a>.</p>
+        </section>
+      </div>
+    </div>
+  </div>
 </footer>
-  
+
 {{ partial "scripts.html" . }}
 
 </body>
-
 </html>

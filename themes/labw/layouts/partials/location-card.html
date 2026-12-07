@@ -1,0 +1,11 @@
+{{/* Card for a rentable location: big image, name, short description, price line. Pass: page, index. */}}
+{{ $p := .page }}
+<a class="labw-card labw-location labw-reveal" href="{{ $p.Permalink }}">
+  <div class="labw-card__media">
+    {{ with $p.Params.FeaturedImage }}<img src="{{ . }}" alt="" loading="lazy">{{ end }}
+    {{ with $p.Params.Meta }}<span class="labw-tag labw-tag--light">{{ . }}</span>{{ end }}
+  </div>
+  <h3 class="labw-card__title labw-card__title--display">{{ $p.Title }}</h3>
+  <p class="labw-card__text">{{ $p.Description }}</p>
+  <span class="labw-card__more">Bekijk ruimte →</span>
+</a>

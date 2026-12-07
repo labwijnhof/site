@@ -1,0 +1,99 @@
+{{ partial "header.html" . }}
+
+{{ partial "nav.html" . }}
+
+{{ partial "pagehero.html" (dict "page" . "title" .Title) }}
+
+{{ $data := site.Data.plattegrond }}
+{{/* Photo per room for the info panel: its own `afbeelding`, else the FeaturedImage of its linked page */}}
+{{ $imgs := dict }}
+{{ range $id, $r := $data.ruimtes }}
+  {{ $img := $r.afbeelding | default "" }}
+  {{ if and (not $img) $r.link }}{{ with site.GetPage (strings.TrimSuffix "/" $r.link) }}{{ $img = .Params.FeaturedImage | default "" }}{{ end }}{{ end }}
+  {{ with $img }}{{ $imgs = merge $imgs (dict $id .) }}{{ end }}
+{{ end }}
+
+<main id="main" class="labw-planpage" data-labw-plan>
+
+  <section class="labw-section" style="padding-bottom: var(--space-5)">
+    <div class="labw-wrap">
+      <div class="labw-prose">
+        {{ .Content }}
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive map, one panel per floor -->
+  <section class="labw-section labw-section--alt" style="padding-top: var(--space-5); padding-bottom: var(--space-5)">
+    <div class="labw-wrap labw-wrap--wide">
+      {{ if gt (len $data.verdiepingen) 1 }}
+      <div class="labw-floors" role="tablist" aria-label="Verdieping">
+        {{ range $i, $v := $data.verdiepingen }}<button class="labw-chip{{ if eq $i 0 }} is-on{{ end }}" type="button" role="tab" aria-selected="{{ eq $i 0 }}" data-floor="{{ $v.id }}">{{ $v.naam }}</button>{{ end }}
+      </div>
+      {{ end }}
+      {{ range $i, $v := $data.verdiepingen }}
+      <div class="labw-plan" data-floor="{{ $v.id }}" {{ if gt $i 0 }}hidden{{ end }}>
+        {{ with $v.svg }}
+          {{ partial . $ }}
+          <aside class="labw-plan__panel" aria-live="polite">
+            <span class="labw-kicker">{{ $v.naam }}</span>
+            <p class="labw-plan__hint">Klik op een ruimte om te zien wie er zit.</p>
+          </aside>
+        {{ else }}
+          <div class="labw-plan__soon">
+            <div data-labw-shapes data-colors="purple,lime,teal" data-width="48" data-dots="2" data-cluster=".5,.5,.4"></div>
+            <p><strong>{{ $v.naam }}</strong><br>Plattegrond volgt</p>
+          </div>
+        {{ end }}
+      </div>
+      {{ end }}
+      <ul class="labw-plan__legend">
+        <li><i class="is-beschikbaar"></i> Beschikbaar</li>
+        <li><i class="is-gedeeld"></i> Ruimte Verhuur</li>
+        <li><i></i> Verhuurd</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Everyone in the building; tags and room numbers filter the list and light up the map (and vice versa) -->
+  <section class="labw-section" id="makers">
+    <div class="labw-wrap labw-wrap--wide">
+      <div class="labw-section__head">
+        <div><span class="labw-kicker">Makers</span><h2 class="labw-h2">Wie werkt er?</h2></div>
+        <div class="labw-filterbar" hidden>
+          <span>Filter: <strong data-filter-label></strong></span>
+          <button class="labw-btn labw-btn--outline labw-btn--sm" type="button" data-filter-clear>Toon iedereen ×</button>
+        </div>
+      </div>
+
+      <table class="labw-tenants">
+        <thead>
+          <tr><th scope="col">Naam</th><th scope="col">Soort werk</th><th scope="col">Ruimte</th><th scope="col"><span class="labw-sr">Link</span></th></tr>
+        </thead>
+        <tbody>
+          {{ range $data.makers }}
+          {{/* ruimte: "30" or a list ["30", "30.1"]; a part of a room ("30.1", "36-1") takes the name of its room on the map */}}
+          {{ $rs := slice }}{{ with .ruimte }}{{ if reflect.IsSlice . }}{{ $rs = . }}{{ else }}{{ $rs = slice . }}{{ end }}{{ end }}
+          <tr class="labw-tenant" data-tags="{{ delimit .tags "|" }}" data-ruimte="{{ delimit $rs "|" }}">
+            <th scope="row" class="labw-tenant__name"><strong>{{ .naam }}</strong>{{ with .wie }}<span>{{ . }}</span>{{ end }}</th>
+            <td class="labw-tenant__tags"><div>
+              {{ range .tags }}{{ if . }}<button class="labw-pill{{ if eq . "nog te bepalen" }} is-placeholder{{ end }}" type="button" data-tag="{{ . }}" aria-label="Filter op {{ . }}">{{ . }}</button>{{ end }}{{ end }}
+            </div></td>
+            <td class="labw-tenant__room">
+              {{ range $rs }}{{ $id := replace . "." "-" }}{{ $naam := printf "Ruimte %s" . }}{{ with or (index $data.ruimtes $id) (index $data.ruimtes (index (split $id "-") 0)) }}{{ $naam = .naam }}{{ end }}<button class="labw-room-btn" type="button" data-ruimte="{{ . }}" title="{{ $naam }}" aria-label="Filter op {{ $naam }}">{{ . }}</button>{{ else }}<span class="is-unknown">—</span>{{ end }}
+            </td>
+            <td class="labw-tenant__link">
+              {{ with .pagina }}<a href="{{ . }}">Bekijk →</a>{{ else }}{{ with .url }}<a href="{{ . }}" target="_blank" rel="noopener">Website ↬</a>{{ else }}<span class="is-unknown">Link volgt</span>{{ end }}{{ end }}
+            </td>
+          </tr>
+          {{ end }}
+        </tbody>
+      </table>
+      <p class="labw-makers__empty" hidden>Niemand gevonden met dit filter.</p>
+    </div>
+  </section>
+
+  <script type="application/json" id="labw-plan-data">{{ dict "ruimtes" $data.ruimtes "makers" $data.makers "afbeeldingen" $imgs | jsonify | safeJS }}</script>
+</main>
+
+{{ partial "footer.html" . }}

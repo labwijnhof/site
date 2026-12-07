@@ -2,26 +2,18 @@
 
 {{ partial "nav.html" . }}
 
-<br class="cf">
+{{ partial "pagehero.html" (dict "page" . "title" "Het laatste nieuws") }}
 
-<!--Content-->
-<section class="w-100 mw8-ns center cf" id="news">
-    <div class="center lh-copy ph2 f6 f5-m f4-ns">
-
-        <h1 class="lh-copy ph4 tc" id="title">Laatste Nieuws</h1>
-
-        {{ range where .Site.RegularPages "Section" "nieuws" }}
-
-            {{ $format := "2 January 2006" }}
-            
-            <div class="w-100 w-50-ns fl">
-                <a href="{{ .Permalink}}" title="{{ .Title }}" class="">
-                      <h2>{{ .Title }}</h2>      
-                </a>
-                <span class="tc"> Gepubliceerd op: {{ .Date.Format $format }} </span>
-            </div>
+<main id="main">
+  <section class="labw-section">
+    <div class="labw-wrap labw-wrap--wide">
+      <div class="labw-grid labw-grid--two">
+        {{ range $i, $p := (where .Site.RegularPages "Section" "nieuws").ByDate.Reverse }}
+          {{ partial "card.html" (dict "page" $p "index" $i "brief" true) }}
         {{ end }}
+      </div>
     </div>
-</section>
+  </section>
+</main>
 
 {{ partial "footer.html" . }}

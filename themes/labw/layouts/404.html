@@ -2,13 +2,15 @@
 
 {{ partial "nav.html" . }}
 
-<section class="mw8 mw8-ns w-100 center">
-        <p class="pa3 lh-copy f4 black tj">
-            Sorry, we couldn't find that page. 
-            </br></br> 
-            <a href="{{ "/" | relURL }}">Go back to start ↬</a></br> 
-        </p>
+<main id="main">
+  <header class="labw-pagehero labw-pagehero--center labw-404">
+    <div data-labw-shapes data-colors="blue,lime,purple,red" data-seed="404" data-dots="4" data-follow="lime"></div>
+    <div class="labw-pagehero__body">
+      <h1 class="labw-pagehero__title">Lichtelijk verdwaald</h1>
+      <p class="labw-lead" style="margin: var(--space-3) auto var(--space-4)">Deze pagina bestaat niet (meer).</p>
+      <a class="labw-btn labw-btn--light" href="{{ "/" | relURL }}">Terug naar start ↬</a>
     </div>
-</section>
+  </header>
+</main>
 
 {{ partial "footer.html" . }}

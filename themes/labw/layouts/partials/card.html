@@ -1,0 +1,22 @@
+{{/* Card for news / list pages. Pass a dict: page, index, tag, tagClass, more, display (bool), brief (bool: date, title and link only). */}}
+{{ $p := .page }}
+{{ $sets := slice (slice "lime" "purple") (slice "red" "lime") (slice "blue" "lime") (slice "purple" "teal") (slice "green" "blue") }}
+{{ $set := index $sets (mod .index (len $sets)) }}
+<a class="labw-card{{ if .brief }} labw-card--brief{{ end }} labw-reveal" href="{{ $p.Permalink }}">
+  <div class="labw-card__media">
+    {{ with $p.Params.FeaturedImage }}{{ if ne . "../img/" }}
+      <img src="{{ . }}" alt="" loading="lazy">
+    {{ else }}
+      <div data-labw-shapes data-colors="{{ index $set 0 }},{{ index $set 1 }}" data-width="40" data-dots="1"></div>
+    {{ end }}{{ else }}
+      <div data-labw-shapes data-colors="{{ index $set 0 }},{{ index $set 1 }}" data-width="40" data-dots="1"></div>
+    {{ end }}
+    {{ with .tag }}<span class="labw-tag {{ $.tagClass }}">{{ . }}</span>{{ end }}
+  </div>
+  {{ if not .display }}<span class="labw-card__meta">{{ time.Format "2 January 2006" $p.Date }}</span>{{ end }}
+  <h3 class="labw-card__title{{ if .display }} labw-card__title--display{{ end }}">{{ $p.Title }}</h3>
+  {{ if not (or .display .brief) }}
+  <p class="labw-card__text">{{ with $p.Description }}{{ . }}{{ else }}{{ $p.Summary | plainify | truncate 120 }}{{ end }}</p>
+  {{ end }}
+  <span class="labw-card__more">{{ .more | default "Lees meer" }} →</span>
+</a>

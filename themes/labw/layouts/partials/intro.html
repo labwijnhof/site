@@ -1,50 +1,89 @@
+<main id="main">
 
-<br class="cf">
+  <!-- Hero -->
+  <header class="labw-hero">
+    <img class="labw-hero__photo" src="{{ "img/LABW_Header_002.jpg" | relURL }}" alt="De werkplaats van LAB Wijnhof" fetchpriority="high">
+    <div data-labw-shapes data-colors="logo-green,purple,blue,red" data-dots="3" data-width="88" data-follow="lime"></div>
+    <div class="labw-hero__body">
+      <h1 class="labw-hero__title" aria-label="Lichtelijk Afwijkende Broedplaats Wijnhof"><span><b>L</b>ichtelijk</span><br><span><b>A</b>fwijkende</span><br><span><b>B</b>roedplaats</span><br><span>Wijnhof</span></h1>
+      <div class="labw-hero__actions">
+        <a class="labw-btn labw-btn--lime" href="{{ "lokalen" | relURL }}">Ruimte huren?</a>
+        <a class="labw-btn labw-btn--light" href="{{ "agenda" | relURL }}">Wat is er te doen?</a>
+      </div>
+    </div>
+    <a class="labw-hero__scroll" href="#intro" aria-label="Scroll naar de introductie">↓</a>
+  </header>
 
-<section class="w-100 mw8-ns center cf" id="intro">
+  {{/* Every tag in data/plattegrond.yaml; each word opens the plattegrond filtered on that tag */}}
+  {{ $tags := slice }}
+  {{/* one link per tag, ignoring case ("Beeldende Kunst" = "Beeldende kunst"); first spelling wins */}}
+  {{ $seen := dict }}
+  {{ range site.Data.plattegrond.makers }}{{ range .tags }}{{ $k := lower (trim . " ") }}{{ if and $k (ne $k "nog te bepalen") (not (index $seen $k)) }}{{ $seen = merge $seen (dict $k true) }}{{ $tags = $tags | append . }}{{ end }}{{ end }}{{ end }}
+  <nav class="labw-marquee labw-marquee--links" aria-label="Makers per soort werk">
+    <div class="labw-marquee__track">
+      {{ range $tags }}<a href="{{ "plattegrond/" | relURL }}?tag={{ . | urlquery }}#makers">{{ . }}</a>{{ end }}
+    </div>
+  </nav>
 
-	<h1 class="lh-copy ph4 tc" id="title">Lichtelijk Afwijkende Broedplaats</h1>
+  <!-- Intro + routes -->
+  <section class="labw-section" id="intro">
+    <div class="labw-wrap labw-wrap--wide">
+      <span class="labw-kicker">Wat is LAB Wijnhof?</span>
+      <h2 class="labw-h2 labw-reveal">Van schoolgebouw naar broedplaats</h2>
+      <p class="labw-lead labw-reveal" style="margin-top: var(--space-4)">{{ .Site.Params.Intro }}</p>
 
-	<article class="center mw5 mw7-ns ph1 ph2-ns lh-copy f6 f5-m f4-ns">
-		{{ .Site.Params.Intro }}
-    </article>
-    
-	<div class="flex">
-		<div class="w-33 pa3 mr2">
-			<a href="/over" class="tc center br-pill pa3 ttu b dib white brandlink link fl w-100">LAB Wijnhof?</a>
-		</div>
-		<div class="w-33 pa3 mr2">
-			<a href="/nieuws" class="tc center br-pill pa3 ttu b dib white brandlink link fl w-100">Het laatste nieuws!</a>	
-		</div>
-		<div class="w-33 pa3 mr2">
-			<a href="/lokalen" class="tc center br-pill pa3 ttu b dib white bg-purple link fl w-100">Ruimte huren?</a>
-		</div>
-		<div class="w-33 pa3 mr2">
-			<a href="/verhuur" class="tc center br-pill pa3 ttu b dib white bg-orange link fl w-100">Evenement?</a>
-		</div>
-	</div>
+      <nav class="labw-routes" aria-label="Snel naar">
+        <a class="labw-route labw-route--green labw-reveal" href="{{ "over" | relURL }}"><div data-labw-shapes data-colors="lime,blue" data-width="40" data-dots="1" data-pipes="2" data-cluster=".8,.66,.62" data-avoid="0,0,.95,.4;0,.74,.58,1"></div><span class="labw-route__label">LAB Wijnhof?</span><span class="labw-route__more">Over ons →</span></a>
+        <a class="labw-route labw-route--teal labw-reveal" href="{{ "nieuws" | relURL }}"><div data-labw-shapes data-colors="lime,purple" data-width="40" data-dots="1" data-pipes="2" data-cluster=".8,.66,.62" data-avoid="0,0,.95,.4;0,.74,.58,1"></div><span class="labw-route__label">Het laatste nieuws!</span><span class="labw-route__more">Nieuws →</span></a>
+        <a class="labw-route labw-route--purple labw-reveal" href="{{ "lokalen" | relURL }}"><div data-labw-shapes data-colors="lime,teal" data-width="40" data-dots="1" data-pipes="2" data-cluster=".8,.66,.62" data-avoid="0,0,.95,.4;0,.74,.58,1"></div><span class="labw-route__label">Ruimte huren?</span><span class="labw-route__more">Ateliers →</span></a>
+        <a class="labw-route labw-route--red labw-reveal" href="{{ "verhuur" | relURL }}"><div data-labw-shapes data-colors="lime,purple" data-width="40" data-dots="1" data-pipes="2" data-cluster=".8,.66,.62" data-avoid="0,0,.95,.4;0,.74,.58,1"></div><span class="labw-route__label">Evenement?</span><span class="labw-route__more">Zalen huren →</span></a>
+      </nav>
+    </div>
+  </section>
+
+  <!-- Nieuws -->
+  {{ $news := (where .Site.RegularPages "Section" "nieuws").ByDate.Reverse }}
+  {{ with $news }}
+  <section class="labw-section labw-section--alt">
+    <div class="labw-wrap labw-wrap--wide">
+      <div class="labw-section__head">
+        <div><span class="labw-kicker">Nieuws</span><h2 class="labw-h2">Het laatste nieuws</h2></div>
+        <a class="labw-btn labw-btn--outline" href="{{ "nieuws" | relURL }}">Alle nieuws</a>
+      </div>
+      <div class="labw-grid">
+        {{ range $i, $p := first 3 . }}
+          {{ partial "card.html" (dict "page" $p "index" $i "brief" true) }}
+        {{ end }}
+      </div>
+    </div>
+  </section>
+  {{ end }}
+
+  <!-- Lokalen -->
+  {{ $rooms := where .Site.RegularPages "Section" "lokalen" }}
+  {{ with $rooms }}
+  <section class="labw-section labw-section--purple" style="position: relative; overflow: hidden; isolation: isolate">
+    <div data-labw-shapes data-colors="lime,teal" data-seed="4" data-dots="2" style="z-index: -1; opacity: .9"></div>
+    <div class="labw-wrap labw-wrap--wide">
+      <div class="labw-section__head">
+        <div><span class="labw-kicker">Atelier huren?</span><h2 class="labw-h2">Er is nog ruimte</h2></div>
+        <a class="labw-btn labw-btn--lime" href="{{ "lokalen" | relURL }}">Bekijk alle lokalen</a>
+      </div>
+      <div class="labw-grid">
+        {{ range $i, $p := first 3 . }}
+          {{ partial "card.html" (dict "page" $p "index" $i "display" true "more" "Bekijk lokaal") }}
+        {{ end }}
+      </div>
+    </div>
+  </section>
+  {{ end }}
 
 
-	 <div class="fl w-100 pv0 mv0">
-	    <div class="fl w-third mb2 mb4-l">
-	      <div class="cover pv5 pv6-m pv7-l" style="background:black url(img/media/studioveldmuis1.JPG) center;"> </div>
-	    </div>
-	    <div class="fl w-two-thirds pl2 pl4-l mb2 mb4-l">
-	      <div class="cover pv5 pv6-m pv7-l" style="background:black url(img/media/tania1.jpeg) center;"> </div>
-	    </div>
-	    <div class="fl w-two-thirds mb2 mb4-l">
-	      <div class="cover pv5 pv6-m pv7-l" style="background:black url(img/media/studioveldmuis3.JPG) center;"> </div>
-	    </div>
-	    <div class="fl w-third mb2 mb4-l pl2 pl4-l">
-	      <div class="cover pv5 pv6-m pv7-l" style="background:black url(img/media/studioveldmuis2.JPG) center;"> </div>
-	    </div>
-    	<div class="fl w-100 mb2 mb4-l">
-	      <div class="cover pv7 pv7-l" style="background:black url(img/media/stadswerkplaats.jpg) center;"> </div>
-	    </div>
-	    <div class="fl w-100 mb2 mb4-l">
-	        <div class="cover pv7 pv6-ns" style="background:black url(img/media/ai_generated_001.jpeg) center;"> </div>
-	    </div>
-	</div>
-</section>
+  {{/* The whole band links to Verhuur; words come from the rentable spaces */}}
+  <a class="labw-marquee labw-marquee--green labw-marquee--band" href="{{ "verhuur/" | relURL }}" aria-label="Ruimte huren: bekijk De Kantine, Nataraja en De Vissenkom">
+    <div class="labw-marquee__track" aria-hidden="true">
+      <span>Zaal huren?</span>{{ range (where site.RegularPages "Section" "verhuur").ByWeight }}<span>{{ .Title }}</span>{{ end }}<span>Workshops</span><span>Vergaderen</span><span>Dans &amp; yoga</span>
+    </div>
+  </a>
 
-
+</main>

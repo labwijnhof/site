@@ -2,26 +2,19 @@
 
 {{ partial "nav.html" . }}
 
-<br class="cf">
+{{ partial "pagehero.html" (dict "page" . "title" .Title) }}
 
-<!--Content-->
-<section class="w-100 mw8-ns center cf" id="list">
-
-    <div class="center lh-copy ph2 f6 f5-m f4-ns">
-        {{ range .Data.Pages }}
-        <a class=" link overflow-hidden" href="{{ .Permalink}}" title="{{ .Title }}" >
-            
-            <div class="fl w-50">
-                <div class="center pv3">
-                    <h1 class="purple tc">{{ .Title }}</h1>
-                </div>
-                    <div role="img" class=" aspect-ratio--16x9" style="background-image: url('{{ .Params.FeaturedImage }}') ; background-size: cover; background-repeat: no-repeat; background-position: center center;" >
-                    </div>
-            </div>
-        </a>
+<main id="main">
+  <section class="labw-section">
+    <div class="labw-wrap labw-wrap--wide">
+      {{ with .Content }}<div class="labw-prose" style="margin-bottom: var(--space-5)">{{ . }}</div>{{ end }}
+      <div class="labw-grid">
+        {{ range $i, $p := .Pages }}
+          {{ partial "card.html" (dict "page" $p "index" $i) }}
         {{ end }}
+      </div>
     </div>
-</section>
+  </section>
+</main>
 
 {{ partial "footer.html" . }}
-

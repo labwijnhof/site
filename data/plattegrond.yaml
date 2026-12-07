@@ -1,0 +1,142 @@
+# Plattegrond: wie zit waar.
+# - ruimtes: één regel per ruimte op de kaart (de sleutel = het nummer op de plattegrond).
+#     naam:   naam op de kaart en in de lijst
+#     status: verhuurd | beschikbaar | gedeeld (gedeeld = "Ruimte Verhuur": te huur per dagdeel, zoals de Kantine)
+#     link:   detailpagina van de ruimte (optioneel)
+#     afbeelding: foto voor het infovak onder de kaart (optioneel; zonder = de hoofdfoto van de link-pagina)
+# - makers: iedereen die in het gebouw werkt.
+#     ruimte: nummer van de ruimte (leeg = nog niet bekend; dan staat de maker wel in de lijst maar niet op de kaart)
+#             meerdere ruimtes mag ook: ["30", "30-1"]. Gebruik de nummers zoals op de kaart (30-1, 36-1, 26-1, 27-1);
+#             een nummer dat niet op de kaart staat (bv. "30.2") telt mee bij de hoofdruimte (30)
+#     tags:   soort werk, één of meer — klikken op een tag filtert de lijst. "nog te bepalen" = placeholder, vervangen of weghalen
+#     pagina: pagina op deze site, url: eigen website (allebei optioneel; zonder link toont de lijst "Link volgt")
+#
+# NOG IN TE VULLEN: namen/status van de nieuwe ruimtes (3, 20–29, 26-1, 27-1, 30-1, 36-1) en wie waar zit.
+
+# - verdiepingen: één kaart voor het hele gebouw (bij meer dan één verschijnen tabs). svg = naam van het partial met de plattegrond
+#     (layouts/partials/…); leeg = "Plattegrond volgt". Ruimtes op de kaart: <g class="labw-room" data-room="NR">.
+verdiepingen:
+  - { id: "gebouw", naam: "LAB Wijnhof", svg: "plattegrond-v2.html" }   # gemaakt van static/img/plattegrond_v2.svg
+
+ruimtes:
+  "13": { naam: "De Kantine", status: gedeeld, link: "/verhuur/kantine/" }
+  "14": { naam: "Lokaal 14", status: verhuurd }
+  "15": { naam: "De Bakkerij", status: beschikbaar, link: "/lokalen/15/" }
+  "30": { naam: "Lokaal 30", status: verhuurd, afbeelding: "/img/media/stadswerkplaats.jpg" }
+  "30-1": { naam: "Lokaal 30-1", status: verhuurd }
+  "31": { naam: "Lokaal 31", status: beschikbaar, link: "/lokalen/31/" }
+  "32": { naam: "Lokaal 32", status: verhuurd }
+  "33": { naam: "Nataraja Conscious Lab", status: gedeeld, link: "/verhuur/nataraja/", afbeelding: "/img/verhuur/Nataraja_overview.jpeg" }
+  "34": { naam: "De Dertigers", status: verhuurd }
+  "35": { naam: "Atelier 35", status: gedeeld, link: "/verhuur/vissenkom/" }   # De Vissenkom is de huurruimte binnen Atelier 35
+  "36": { naam: "Lokaal 36", status: verhuurd }
+  "37": { naam: "Lokaal 37", status: verhuurd }
+  "38": { naam: "Lokaal 38", status: verhuurd }
+  "36-1": { naam: "Lokaal 36-1", status: verhuurd }
+  # nieuw op de kaart (bovenverdieping en Lab Space) — naam en status nog controleren
+  "3": { naam: "Lab Space", status: verhuurd }
+  "20": { naam: "Lokaal 20", status: verhuurd }
+  "21": { naam: "Lokaal 21", status: verhuurd }
+  "22": { naam: "Lokaal 22", status: verhuurd }
+  "23": { naam: "Lokaal 23", status: verhuurd }
+  "24": { naam: "Lokaal 24", status: verhuurd }
+  "25": { naam: "Lokaal 25", status: verhuurd }
+  "26": { naam: "Lokaal 26", status: verhuurd }
+  "26-1": { naam: "Lokaal 26-1", status: verhuurd }
+  "27": { naam: "Lokaal 27", status: verhuurd }
+  "27-1": { naam: "Ruimte 27-1", status: verhuurd }
+  "28": { naam: "Lokaal 28", status: verhuurd }
+  "29": { naam: "Lokaal 29", status: verhuurd }
+
+makers:
+  - naam: "Ikbenkees"
+    wie: "Kees Plattel"
+    tags: ["Uitvinder", "Maker"]
+    ruimte: "34"
+    url: "https://ikbenke.es"
+  - naam: "Spot On Sound"
+    wie: "Yeppe van Kesteren"
+    ruimte: "34"
+    tags: ["Sound Design", "Podcast maker"]
+    url: "https://www.spotonsound.nl/"
+  - naam: "Rosa Scholtens"
+    ruimte: "34"
+    tags: ["Projectleider", "Circulariteit"]
+    url: "https://rosascholtens.nl/"
+  - naam: "Floris Leest"
+    wie: "Floris van der Pol"
+    tags: ["Filmmaker", "Filosoof"]
+    ruimte: "34"
+    url: "https://florisleest.nl/"
+  - naam: "Michelle Knipt"
+    tags: ["Kapper"]
+    ruimte: "34"
+    url: "https://www.michelleknipt.nl/"
+  - naam: "Studio Veldmuis"
+    wie: "Adelijne de Vries-Martin"
+    tags: ["Natuurlijke materialen","Workshops"]
+    ruimte: "35"
+    url: "https://www.studioveldmuis.nl/"
+  - naam: "Henny Polwijk"
+    tags: ["Beeldende kunst"]
+    ruimte: "36-1"
+    url: "https://henny-polwijk.nl/"
+  - naam: "Tekenflow"
+    wie: "Marloes Jolink"
+    tags: ["Coach","Tekenen & schilderen", "Workshops"]
+    ruimte: "35"
+    pagina: "/nieuws/atelierroute_2026/"
+  - naam: "Rolf Zeldenthuis"
+    tags: ["Beeldende kunst"]
+    ruimte: "36-1"
+    pagina: "https://beeldwerkrz.nl/"
+  - naam: "Studio FlolO"
+    wie: "Lotte Fleur Zuidema"
+    tags: ["Beeldende Kunst", "Maker"]
+    ruimte: "21"
+    url: "https://www.flolo.art/"
+  - naam: "SocialTec"
+    tags: ["Software",""]
+    ruimte: "22"
+    url: "https://socialtec.nl/"
+  - naam: "Nataraja Conscious Lab"
+    wie: "Tania ter Maat"
+    tags: ["Dans & beweging", "Workshops"]
+    ruimte: "33"
+    url: "https://taniatermaat.nl/"
+  - naam: "Jacqueline Arraf Kookt"
+    tags: ["Eten", "Catering"]
+    ruimte: "14"
+    url: "https://www.jacquelinearrafkookt.nl/"
+  - naam: "De Stadswerkplaats"
+    tags: ["Hout & metaal", "Workshops"]
+    ruimte: ["30", "30-1"]
+    url: "https://stadswerkplaats-zutphen.nl/"
+  - naam: "Jiske Aubel"
+    tags: ["Keramiek", "Maker"]
+    ruimte: "36"
+  - naam: "Studio Bram Peer"
+    ruimte: "38"
+    url: "https://www.instagram.com/studiobrampeer"
+    tags: ["Coach", "Beeldende Kunst", "Sport"]
+  - naam: "Sawangwongse Yawnghwe"
+    ruimte: "37"
+    url: "https://www.tkgplus.com/en/artists/31-sawangwongse-yawnghwe/biography/"
+    tags: ["Beeldende kunst"]
+  - naam: "JRF Visuals"
+    wie: "Jim Van Den Breemen"
+    ruimte: "28"
+    url: "https://jimvandenbreemen.nl/wordpress/home-2/"
+    tags: ["Fotografie"]
+  - naam: "Mathijs Bastiaans"
+    ruimte: "23"
+    tags: ["Leerbewerker"]
+  - naam: "Barbara van Loon"
+    ruimte: "24"
+    tags: ["Beeldende Kunst"]
+    url: "https://www.barbaravanloon.com/"
+
+
+
+
+

@@ -3,7 +3,7 @@ Title = "Open Atelier Route Zutphen 2026"
 Date = "2026-09-07"
 Description = ""
 Section = "nieuws"
-FeaturedImage = ""
+FeaturedImage = "/img/nieuws/atelierweekend_2026.jpg"
 draft = false
 +++
 
